@@ -1,0 +1,15 @@
+<%= form_with(model: [practitioner, appointment],
+              url: practitioner_appointments_path(practitioner),
+              data: { turbo_frame: "_top" },
+              local: true) do |form| %>
+
+  <%= form.hidden_field :practitioner_id, value: practitioner.id %>
+  <%= form.hidden_field :patient_id, value: current_user.patient.id if current_user&.patient %>
+  <%= hidden_field_tag "appointment[date]", params[:date] %>
+  <div>
+    <%= form.label :time_slot_id, "Choose a Time Slot" %><br>
+    <%= form.collection_select :time_slot_id, time_slots, :id, :label, prompt: "Select a slot" %>
+  </div>
+
+  <%= form.submit "Book Appointment" %>
+<% end %>

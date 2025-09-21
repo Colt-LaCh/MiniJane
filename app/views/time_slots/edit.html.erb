@@ -1,0 +1,12 @@
+<% content_for :title, "Editing time slot" %>
+
+<h1>Editing time slot</h1>
+
+<%= render "form", time_slot: @time_slot %>
+
+<br>
+
+<div>
+  <%= link_to "Show this time slot", @time_slot %> |
+  <%= link_to "Back to time slots", practitioner_time_slots_path(@practitioner) %>
+</div>

@@ -1,0 +1,23 @@
+<turbo-frame id="time-slots">
+  <% if time_slots.any? %>
+    <%= form_with(model: [practitioner, appointment],
+                  url: practitioner_appointments_path(practitioner),
+                  data: { turbo_frame: "_top" }) do |form| %>
+
+      <%= form.hidden_field :practitioner_id, value: practitioner.id %>
+      <%= form.hidden_field :patient_id, value: current_user.patient.id if current_user&.patient %>
+      <%= form.hidden_field :date, value: chosen_date %>
+
+      <div>
+        <%= form.label :time_slot_id, "Choose a Time Slot" %><br>
+        <%= form.collection_select :time_slot_id, time_slots, :id, :label, prompt: "Select a slot" %>
+      </div>
+
+      <div style="margin-top: 1.5rem;">
+        <%= form.submit "Book Appointment" %>
+      </div>
+    <% end %>
+  <% else %>
+    <p><em>No time slots available for this date.</em></p>
+  <% end %>
+</turbo-frame>

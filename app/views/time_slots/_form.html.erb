@@ -1,0 +1,31 @@
+<%= form_with(model: [@practitioner, time_slot]) do |form| %>
+  <% if time_slot.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(time_slot.errors.count, "error") %> prohibited this time_slot from being saved:</h2>
+      <ul>
+        <% time_slot.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :day_of_week, "Day of Week" %><br>
+    <%= form.select :day_of_week, Date::DAYNAMES.each_with_index.map { |day, i| [day, i] } %>
+  </div>
+
+  <div>
+    <%= form.label :start_time, style: "display: block" %>
+    <%= form.time_field :start_time %>
+  </div>
+
+  <div>
+    <%= form.label :end_time, style: "display: block" %>
+    <%= form.time_field :end_time %>
+  </div>
+
+  <div>
+    <%= form.submit "Save Time Slot" %>
+  </div>
+<% end %>

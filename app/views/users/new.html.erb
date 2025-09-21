@@ -1,0 +1,39 @@
+<% if @user.errors.any? %>
+  <div class="error-messages">
+    <h2><%= pluralize(@user.errors.count, "error") %> prevented this account from being created:</h2>
+    <ul>
+      <% @user.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+
+<h1>Sign Up</h1>
+
+<%= form_with model: @user, local: true do |f| %>
+  <div>
+    <%= f.label :name, "Full Name" %><br>
+    <%= f.text_field :name, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :email %><br>
+    <%= f.email_field :email, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :password %><br>
+    <%= f.password_field :password, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :role, "I am a:" %><br>
+    <%= f.select :role, [["Practitioner", "practitioner"], ["Patient", "patient"]], prompt: "Choose one", required: true %>
+  </div>
+
+  <div style="margin-top: 2rem;">
+    <%= f.submit "Sign Up" %>
+  </div>
+<% end %>

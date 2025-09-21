@@ -1,0 +1,11 @@
+<% content_for :title, "New availability" %>
+
+<h1>New availability</h1>
+
+<%= render "form", availability: @availability %>
+
+<br>
+
+<div>
+  <%= link_to "Back to availabilities", practitioner_availabilities_path(@practitioner) %>
+</div>

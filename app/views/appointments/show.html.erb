@@ -1,0 +1,14 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @appointment %>
+
+
+<div style="margin-top: 2rem;">
+  <div style="margin-bottom: 1rem;">
+    <%= link_to "Edit this appointment", edit_practitioner_appointment_path(@appointment.practitioner, @appointment), style: "margin-right: 1.5rem;" %>
+    <%= link_to "Back to appointments", appointments_path %>
+  </div>
+  <div style="margin-top: 1.5rem;">
+    <%= button_to "Cancel Appointment", @appointment, method: :delete, data: { confirm: "Are you sure you want to cancel this appointment?" } %>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<% content_for :title, "Appointments" %>
+
+<h1>My Appointments</h1>
+
+<div id="appointments">
+  <% @appointments.each do |appointment| %>
+    <%= render appointment %>
+  <% end %>
+</div>

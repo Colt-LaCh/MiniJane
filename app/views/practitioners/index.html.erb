@@ -1,0 +1,12 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Practitioners" %>
+
+<h1>Practitioners</h1>
+
+<div id="practitioners">
+  <% @practitioners.each do |practitioner| %>
+    <%= render practitioner %>
+  <% end %>
+</div>
+

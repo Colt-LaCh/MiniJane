@@ -1,0 +1,39 @@
+<h1><%= @practitioner.name %> (<%= @practitioner.specialty %>)</h1>
+
+<% if @practitioner.bio.present? %>
+  <p><strong>About:</strong></p>
+  <p><%= simple_format(@practitioner.bio) %></p>
+<% else %>
+  <p><em>This practitioner has not added a bio yet.</em></p>
+<% end %>
+
+<h2>My Time Slots</h2>
+<% if current_user&.role == "practitioner" && @practitioner.user == current_user %>
+  <%= link_to "Add Time Slot", new_practitioner_time_slot_path(@practitioner) %>
+<% end %>
+
+<ul>
+  <% @practitioner.time_slots.each do |slot| %>
+    <li>
+      <%= slot.label %>
+      <% if current_user&.role == "practitioner" && @practitioner.user == current_user %>
+        <%= link_to "Edit", edit_practitioner_time_slot_path(@practitioner, slot) %> |
+        <%= link_to "Delete", practitioner_time_slot_path(@practitioner, slot),
+                    method: :delete,
+                    data: { confirm: "Are you sure?" } %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+
+<% if current_user&.role == "practitioner" && @practitioner.user == current_user %>
+  <%= link_to "Edit Profile", edit_practitioner_path(@practitioner) %>
+<% end %>
+
+<% if current_user&.role == "patient" && current_user.patient.present? %>
+  <h2>Book an Appointment</h2>
+
+  <%= link_to "Book an Appointment with #{@practitioner.name}",
+              new_practitioner_appointment_path(@practitioner),
+              class: "btn btn-primary" %>
+<% end %>

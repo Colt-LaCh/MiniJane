@@ -1,0 +1,21 @@
+<div id="<%= dom_id appointment %>" class="card appointment-card">
+  <p>
+    <strong>Practitioner:</strong>
+    <%= appointment.practitioner&.name %>
+  </p>
+
+  <p>
+    <strong>Patient:</strong>
+    <%= appointment.patient&.name %>
+  </p>
+
+
+  <p>
+    <strong>Date:</strong> <%= appointment.date&.strftime("%B %d, %Y") %><br>
+    <strong>Time Slot:</strong> <%= appointment.time_slot&.label || "N/A" %>
+  </p>
+
+  <div style="margin-top: 1.2rem;">
+    <%= link_to "Show this appointment", appointment, class: "btn" %>
+  </div>
+</div>

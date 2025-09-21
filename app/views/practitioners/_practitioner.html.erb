@@ -1,0 +1,24 @@
+<div id="<%= dom_id practitioner %>" class="card practitioner-card">
+  <p>
+    <strong>Name:</strong>
+    <%= practitioner.name %>
+  </p>
+
+  <p>
+    <strong>Specialty:</strong>
+    <%= practitioner.specialty %>
+  </p>
+
+
+  <% if practitioner.bio.present? %>
+    <p><strong>About:</strong></p>
+    <p><%= simple_format(practitioner.bio) %></p>
+  <% else %>
+    <p><em>This practitioner has not added a bio yet.</em></p>
+  <% end %>
+
+  <div style="margin-top: 1.2rem;">
+    <%= link_to "Show this practitioner", practitioner, class: "btn" %>
+  </div>
+
+</div>

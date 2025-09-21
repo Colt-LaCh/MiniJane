@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  practitioner: one
+  start_time: 2025-09-20 15:10:00
+  end_time: 2025-09-20 15:10:00
+
+two:
+  practitioner: two
+  start_time: 2025-09-20 15:10:00
+  end_time: 2025-09-20 15:10:00

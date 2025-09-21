@@ -1,0 +1,19 @@
+<h1>Book an Appointment with <%= @practitioner.name %></h1>
+
+<!-- Date Picker Form -->
+<%= form_with url: filter_slots_practitioner_path(@practitioner),
+              method: :get,
+              data: { turbo_frame: "time-slots", controller: "date-picker" },
+              id: "date-form" do |f| %>
+  <%= f.label :date, "Choose a Date" %><br>
+  <%= f.date_field :date,
+                   value: params[:date],
+                   id: "date-picker",
+                   data: { date_picker_target: "input" } %>
+
+<!-- Turbo frame placeholder -->
+<turbo-frame id="time-slots">
+  <p><em>Please select a date to see available slots.</em></p>
+</turbo-frame>
+
+<% end %>
